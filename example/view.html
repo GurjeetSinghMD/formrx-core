@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DIGEST'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FormRx Core · Review the draft</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#152d38;--muted:#526674;--line:#d3dedc;--teal:#006857;--sand:#fff0c5}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1070px,94%);margin:auto;padding:24px 0}
+header,nav,.top,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:25px}
+strong{font-size:20px;letter-spacing:-.7px}
+strong span{color:var(--teal)}
+small,footer,.sub{font-size:14px;color:var(--muted)}
+h1{font:normal clamp(30px,4.1vw,46px)/1.12 Georgia,serif;letter-spacing:-1px;margin:0 0 9px}
+p{margin:0}
+nav{margin:23px 0 16px;justify-content:start;gap:6px}
+button{color:inherit;font:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;padding:10px 15px;min-height:44px;font-size:14px;font-weight:600}
+button:hover{border-color:var(--teal);background:#f3fafa}
+button:focus-visible{outline:3px solid #4573d5;outline-offset:2px}
+nav [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:16px;align-items:start}
+article{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.top{padding:18px 20px}
+h2{font-size:18px;margin:0;font-weight:650;letter-spacing:-.3px}
+.labels,.row{display:grid;grid-template-columns:1fr 1.35fr 1.1fr;align-items:center;text-align:left;gap:8px;padding:13px 20px}
+.labels,.eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.labels{padding-block:9px;background:#f7f9fa;border-block:1px solid var(--line)}
+.row{border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;font-weight:400;min-height:68px;overflow-wrap:anywhere}
+.row b{font-weight:620}
+.row[aria-pressed=true]{background:#e8f5f0;box-shadow:inset 4px 0 var(--teal)}
+.row span:last-child{color:var(--teal);font-weight:600}
+.row .hold:last-child{color:#8c4a13;font-weight:600}
+.summary{padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#fix{color:var(--teal);border-color:#92bcb2}
+#lines{padding:12px 20px 24px;font:18px/1.6 Georgia,serif}
+#lines p+p{margin-top:6px}
+mark{border-radius:2px;background:var(--sand);box-shadow:0 2px #c08525;color:inherit}
+aside{padding:18px 20px;background:#f8fbfa;border-top:1px solid var(--line)}
+#reason{margin-top:8px;min-height:72px;font-size:15px}
+footer{margin:17px 0;align-items:start;font-size:13px}
+@media(max-width:830px){main{max-width:640px;padding:14px 0}.grid{grid-template-columns:1fr;gap:12px}header{margin-bottom:18px;padding-bottom:10px}nav{margin:15px 0 12px}.row{min-height:54px}.summary{padding-block:12px}#reason{min-height:0}}
+@media(max-width:520px){.row,.labels{padding:11px 12px;gap:5px;grid-template-columns:1fr 1.15fr 1fr}.labels{font-size:10px}.top,.summary,aside{padding:12px}#lines{font-size:17px;padding:6px 12px 18px}nav button{font-size:13px;padding:8px}nav{gap:5px}header small{font-size:12px}.row{font-size:13px}h2{font-size:16px}.sub{font-size:13px}strong{font-size:18px}}
+</style>
+<main>
+<header><strong>FormRx <span>Core</span></strong><small>Offline · Fictional examples</small></header>
+<h1>What belongs on the form?</h1>
+<p class="sub">Select a field to compare the proposed answer with its source. A blank means someone needs to review it.</p>
+<nav aria-label="Example"><button id="case0">Training leave</button><button id="case1">Equipment request</button></nav>
+<div class="grid">
+<article aria-label="Form draft">
+<div class="top"><h2 id="sheet">Draft</h2><small id="count" aria-live="polite"></small></div>
+<div class="labels"><span>Field</span><span>Proposed</span><span>Draft</span></div>
+<div id="rows"></div>
+<div class="summary"><button id="fix"></button><small id="mode"></small></div>
+</article>
+<article aria-label="Source text">
+<div class="top"><h2>Source text</h2><small>Page 1 of 1</small></div>
+<div id="lines"></div>
+<aside aria-live="polite"><div class="eyebrow" id="label"></div><p id="reason"></p></aside>
+</article>
+</div>
+<footer><span>These rules can miss errors. Review every answer. For teaching only.</span><span>No uploads, saved entries or AI calls.</span></footer>
+<noscript>Open this file in a browser with JavaScript enabled to try the examples.</noscript>
+</main>
+<script>/*SCRIPT*/</script>
+</html>
